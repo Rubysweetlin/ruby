@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Page</title>
+</head>
+<body>
+
+<h2>Search Box</h2>
+
+<form method="GET" action="">
+    <input type="text" name="q" placeholder="Search here..." required>
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+<h3>Search Result:</h3>
+<p id="result"></p>
+
+<script>
+    // Get search parameter from URL
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get("q");
+
+    if (query) {
+        document.getElementById("result").textContent =
+            "You searched for: " + query;
+    }
+</script>
+
+</body>
+</html>
